@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 800px;">
+    <h2 class="fw-bold">{{ vacancy.title }}</h2>
+    <p class="text-muted">{{ vacancy.company }} · {{ vacancy.city }}</p>
+
+    <hr>
+
+    <h5>Опис</h5>
+    <p>{{ vacancy.description }}</p>
+
+    <h5>Необхідні навички</h5>
+    <p>{{ vacancy.skills }}</p>
+
+    <h5>Зарплата</h5>
+    <p>{{ vacancy.salary_from }} – {{ vacancy.salary_to }} грн</p>
+
+    <h5>Тип роботи</h5>
+    <p>{{ vacancy.work_type }}</p>
+
+    <h5>Сфера</h5>
+    <p>{{ vacancy.sphere }}</p>
+
+    <a href="/recommendations" class="btn btn-secondary mt-3">← Назад</a>
+</div>
+
+{% endblock %}
