@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Створення резюме — JobMatch{% endblock %}
+
+{% block content %}
+
+<div class="container py-5" style="max-width: 700px;">
+
+    <h2 class="text-center mb-4" style="font-weight: 500;">
+        Створення вашого резюме
+    </h2>
+
+    <div id="quiz-container">
+
+        <!-- Крок 1 -->
+        <div class="quiz-step" id="step-1">
+            <h4 class="mb-3">1. Оберіть сферу роботи</h4>
+
+            <select class="form-select form-select-lg" id="sphere">
+                <option value="">Оберіть сферу…</option>
+                <option value="IT">IT</option>
+                <option value="Маркетинг">Маркетинг</option>
+                <option value="Продажі">Продажі</option>
+                <option value="Дизайн">Дизайн</option>
+                <option value="Логістика">Логістика</option>
+                <option value="Фінанси">Фінанси</option>
+            </select>
+
+            <button class="btn btn-primary mt-4" onclick="nextStep(2)">Далі</button>
+        </div>
+
+        <!-- Крок 2 -->
+        <div class="quiz-step d-none" id="step-2">
+            <h4 class="mb-3">2. Ваш рівень</h4>
+
+            <select class="form-select form-select-lg" id="level">
+                <option value="">Оберіть рівень…</option>
+                <option value="Junior">Junior</option>
+                <option value="Middle">Middle</option>
+                <option value="Senior">Senior</option>
+            </select>
+
+            <button class="btn btn-secondary mt-4 me-2" onclick="prevStep(1)">Назад</button>
+            <button class="btn btn-primary mt-4" onclick="nextStep(3)">Далі</button>
+        </div>
+
+        <!-- Крок 3 -->
+        <div class="quiz-step d-none" id="step-3">
+            <h4 class="mb-3">3. Опишіть ваш досвід</h4>
+
+            <textarea id="experience" class="form-control" rows="5"
+                      placeholder="Напишіть коротко про досвід…"></textarea>
+
+            <button class="btn btn-secondary mt-4 me-2" onclick="prevStep(2)">Назад</button>
+            <button class="btn btn-primary mt-4" onclick="nextStep(4)">Далі</button>
+        </div>
+
+        <!-- Крок 4 -->
+        <div class="quiz-step d-none" id="step-4">
+            <h4 class="mb-3">4. Ваші ключові навички</h4>
+
+            <input type="text" id="skills" class="form-control"
+                   placeholder="Наприклад: Python, SQL, Git">
+
+            <button class="btn btn-secondary mt-4 me-2" onclick="prevStep(3)">Назад</button>
+            <button class="btn btn-primary mt-4" onclick="nextStep(5)">Далі</button>
+        </div>
+
+        <!-- Крок 5 — Освіта -->
+<div class="quiz-step d-none" id="step-5">
+    <h4 class="mb-3">5. Освіта</h4>
+
+    <label class="form-label">Рівень освіти</label>
+    <select class="form-select mb-3" id="education_level">
+        <option value="">Оберіть...</option>
+        <option value="Середня">Середня</option>
+        <option value="Коледж / Технікум">Коледж / Технікум</option>
+        <option value="Бакалавр">Бакалавр</option>
+        <option value="Магістр">Магістр</option>
+        <option value="Аспірантура">Аспірантура</option>
+        <option value="Курси / Сертифікації">Курси / Сертифікації</option>
+    </select>
+
+    <label class="form-label">Навчальний заклад</label>
+    <input type="text" id="education_place" class="form-control mb-3"
+           placeholder="Наприклад: ЛНУ ім. І. Франка">
+
+    <label class="form-label">Спеціальність</label>
+    <input type="text" id="education_speciality" class="form-control mb-3"
+           placeholder="Наприклад: Компʼютерні науки">
+
+    <label class="form-label">Рік закінчення</label>
+    <input type="text" id="education_year" class="form-control mb-4"
+           placeholder="Наприклад: 2024">
+
+    <button class="btn btn-secondary mt-3 me-2" onclick="prevStep(4)">Назад</button>
+    <button class="btn btn-primary mt-3" onclick="nextStep(6)">Далі</button>
+</div>
+
+<!-- Крок 6 — Місто та тип роботи -->
+<div class="quiz-step d-none" id="step-6">
+    <h4 class="mb-3">6. Місто та тип роботи</h4>
+
+    <label class="form-label">Місто</label>
+    <select id="city" class="form-select mb-3">
+        <option value="">Оберіть місто…</option>
+        <option value="Львів">Львів</option>
+        <option value="Київ">Київ</option>
+        <option value="Тернопіль">Тернопіль</option>
+        <option value="Одеса">Одеса</option>
+        <option value="Харків">Харків</option>
+        <option value="Інше">Інше</option>
+    </select>
+
+    <label class="form-label">Тип роботи</label>
+    <select id="work_type" class="form-select mb-4">
+        <option value="">Оберіть…</option>
+        <option value="Офіс">Офіс</option>
+        <option value="Гібрид">Гібрид</option>
+        <option value="Віддалено">Віддалено</option>
+    </select>
+
+    <button class="btn btn-secondary mt-3 me-2" onclick="prevStep(5)">Назад</button>
+    <button class="btn btn-primary mt-3" onclick="nextStep(7)">Далі</button>
+</div>
+
+
+        <!-- Крок 7 -->
+        <div class="quiz-step d-none" id="step-7">
+            <h4 class="mb-3">7. Бажана зарплата</h4>
+
+            <input type="number" id="salary" class="form-control"
+                   placeholder="Наприклад: 25000">
+
+            <button class="btn btn-secondary mt-4 me-2" onclick="prevStep(6)">Назад</button>
+            <button class="btn btn-success mt-4" onclick="submitResume()">Готово</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function nextStep(step) {
+    document.querySelectorAll(".quiz-step").forEach(s => s.classList.add("d-none"));
+    document.getElementById(`step-${step}`).classList.remove("d-none");
+}
+function prevStep(step) {
+    document.querySelectorAll(".quiz-step").forEach(s => s.classList.add("d-none"));
+    document.getElementById(`step-${step}`).classList.remove("d-none");
+}
+
+function submitResume() {
+    const data = {
+        sphere: document.getElementById("sphere").value,
+        level: document.getElementById("level").value,
+        experience: document.getElementById("experience").value,
+        skills: document.getElementById("skills").value,
+
+        education_level: document.getElementById("education_level").value,
+        education_place: document.getElementById("education_place").value,
+        education_speciality: document.getElementById("education_speciality").value,
+        education_year: document.getElementById("education_year").value,
+
+        city: document.getElementById("city").value,
+        work_type: document.getElementById("work_type").value,
+
+        salary: document.getElementById("salary").value,
+    };
+
+    fetch("/submit-resume", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    }).then(res => {
+        if (res.ok) {
+            window.location.href = "/dashboard";
+        }
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,8 @@
+Метрика         Skill Match    TF-IDF     Гібридний метод
+TOP-1 Accuracy    40.0          20.0          100.0
+TOP-3 Accuracy    40.0          20.0          100.0
+MRR               0.5286        0.3086        1.0
+Average Rank      3.4           7.0           1.0
+
+
+

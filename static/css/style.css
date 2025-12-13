@@ -1,0 +1,102 @@
+body {
+    background-color: #f8f9fa;
+    background-image: linear-gradient(#ececec 1px, transparent 1px),
+                      linear-gradient(90deg, #ececec 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-attachment: fixed;
+}
+
+
+.btn-primary, .btn-dark, .btn-login, .btn-register {
+    background-color: #0b5ed7 !important;
+    border-color: #0b5ed7 !important;
+}
+
+.btn-primary:hover, .btn-dark:hover {
+    background-color: #0a53c1 !important;
+    border-color: #0a53c1 !important;
+}
+
+
+.informative-card {
+    padding: 30px;
+}
+
+.card-icon {
+    font-size: 40px;
+    color: #0b5ed7;
+    margin-bottom: 15px;
+}
+
+.informative-card ul {
+    padding-left: 18px;
+    margin-top: 10px;
+}
+
+.informative-card li {
+    margin-bottom: 6px;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #e4e4e4;
+    transition: 0.25s ease;
+    height: 100%;
+}
+
+.card-link {
+    text-decoration: none;
+}
+
+.card-link:hover .dashboard-card {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card-link:hover h4 {
+    color: #0b5ed7;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    transition: 0.25s ease;
+    height: 100%;
+}
+
+.dashboard-card h4 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #222;
+    transition: color 0.2s;
+}
+
+.dashboard-card p {
+    color: #555;
+    margin: 0;
+}
+
+.card-link {
+    text-decoration: none;
+}
+
+.card-link:hover .dashboard-card {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border-color: transparent;
+}
+
+.card-link:hover h4 {
+    color: #0b5ed7;
+}
+
+.section-title {
+    font-weight: 600;
+    color: #0b5ed7;
+}

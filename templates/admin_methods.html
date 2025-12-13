@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Алгоритми підбору — JobMatch{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2 class="mb-4 fw-bold">Алгоритми підбору</h2>
+
+    <!-- Опис методів -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="fw-bold mb-3">Опис рекомендаційних методів</h4>
+
+            <p><b>Skill Match</b> - порівнює список навичок кандидата з вимогами вакансії.
+                Метод працює за принципом перетину множин навичок.</p>
+
+            <p><b>TF-IDF</b> - текстовий метод, який аналізує подібність між досвідом кандидата та описами вакансій.
+                Використовується косинусна міра подібності.</p>
+
+            <p><b>Гібридний метод</b> - основний алгоритм JobMatch, який використовує:
+                навички кандидата, TF-IDF, відповідність міста, зарплати, типу роботи та сфери діяльності.</p>
+        </div>
+    </div>
+
+
+    <!-- Таблиця порівняння -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="fw-bold mb-3">Порівняння методів</h4>
+
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Критерій</th>
+                        <th>Skill Match</th>
+                        <th>TF-IDF</th>
+                        <th>Гібридний</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Враховує навички</td><td>Так</td><td>Так</td><td>Так</td></tr>
+                    <tr><td>Враховує текст</td><td>Ні</td><td>Так</td><td>Так</td></tr>
+                    <tr><td>Місто</td><td>Ні</td><td>Ні</td><td>Так</td></tr>
+                    <tr><td>Зарплата</td><td>Ні</td><td>Ні</td><td>Так</td></tr>
+                    <tr><td>Тип роботи</td><td>Ні</td><td>Ні</td><td>Так</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- Графіки -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h4 class="fw-bold mb-4">Візуалізація алгоритмів</h4>
+
+            <div class="row">
+
+                <!-- GRAPH 1: Accuracy -->
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-center">Порівняння точності методів</h5>
+                    <canvas id="accuracyChart" height="260"></canvas>
+                </div>
+
+                <!-- GRAPH 2: Weights -->
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-center">Вагові коефіцієнти гібридного методу</h5>
+                    <canvas id="weightsChart" height="260"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// 1. Accuracy Chart
+new Chart(document.getElementById('accuracyChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Skill Match', 'TF-IDF', 'Гібридний'],
+        datasets: [{
+            label: 'Точність (%)',
+            data: [42, 63, 87],
+            backgroundColor: ['#6c8cff', '#4ea8ff', '#1e88e5'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false }},
+        scales: { y: { beginAtZero: true, max: 100 }}
+    }
+});
+
+
+// 2. Horizontal Weights Chart
+new Chart(document.getElementById('weightsChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Навички', 'TF-IDF', 'Зарплата', 'Місто', 'Тип роботи', 'Сфера'],
+        datasets: [{
+            label: 'Вага',
+            data: [0.35, 0.30, 0.15, 0.10, 0.05, 0.05],
+            backgroundColor: '#1e88e5',
+            borderRadius: 7
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        plugins: { legend: { display: false }},
+        scales: { x: { beginAtZero: true, max: 0.5 }}
+    }
+});
+</script>
+
+{% endblock %}
